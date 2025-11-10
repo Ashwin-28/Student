@@ -1,10 +1,10 @@
+'use client';
+
 import {
   Activity,
   BookOpen,
   Users,
   TrendingUp,
-  BarChart,
-  LineChart
 } from "lucide-react";
 
 import {
@@ -26,18 +26,16 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart";
 import { Bar, BarChart as RechartsBarChart, Line, LineChart as RechartsLineChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 import { courses, students, enrollments } from "@/lib/data";
 import { PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-const gradePointMap = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+const gradePointMap: { [key: string]: number } = { A: 4, B: 3, C: 2, D: 1, F: 0 };
 const validGrades = enrollments.filter(e => e.grade !== 'In Progress');
-const totalGpa = validGrades.reduce((acc, e) => acc + gradePointMap[e.grade], 0);
-const averageGpa = (totalGpa / validGrades.length).toFixed(2);
+const totalGpa = validGrades.reduce((acc, e) => acc + (gradePointMap[e.grade] || 0), 0);
+const averageGpa = validGrades.length > 0 ? (totalGpa / validGrades.length).toFixed(2) : '0.00';
 
 const enrollmentByCourse = courses.map(course => ({
   name: course.code,
